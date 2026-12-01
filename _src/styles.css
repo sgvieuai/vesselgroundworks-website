@@ -229,7 +229,7 @@ h3{font-size:clamp(1.4rem,2.1vw,1.7rem);line-height:1.12}
 /* Footer */
 .site-foot{background:var(--ink-2);color:var(--on-dark-2);font-size:.95rem;padding-block:56px 36px}
 .foot-grid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:32px}
-.foot-grid h4{font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin:0 0 14px}
+.foot-grid h2{font-family:var(--font-body);line-height:1.65;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin:0 0 14px}
 .foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .foot-grid a{text-decoration:none}
 .foot-grid a:hover{color:var(--on-dark)}

@@ -5,6 +5,7 @@ Outputs:
   preview/   artifact preview (main page as a fragment, other pages as full docs, .html links)
 """
 import json, os, re, shutil, sys
+from datetime import date
 from html import escape, unescape
 from PIL import Image
 
@@ -314,6 +315,9 @@ BUSINESS = {
     ]},
 }
 
+WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "@id": DOMAIN + "/#website", "name": BRAND,
+           "url": DOMAIN + "/", "publisher": {"@id": DOMAIN + "/#business"}}
+
 def service_schema(name, slug, desc):
     return {
         "@context": "https://schema.org", "@type": "Service", "name": name, "serviceType": name,
@@ -330,8 +334,8 @@ def breadcrumb(name, slug):
 # ---------- page frame ----------
 
 def season_strip(link):
-    return (f'<div class="season"><div class="wrap season-row"><p><b>Fall blowouts are open.</b> Springville shuts off pressurized irrigation around October 15. '
-            f'Get your lines cleared before the first hard freeze.</p><a class="textlink" href="{link("sprinkler-blowout-in-utah-county")}">Book a blowout</a></div></div>')
+    return (f'<div class="season"><div class="wrap season-row"><p><b>Now booking spring 2027 projects.</b> '
+            f'Plan your yard this winter so it\'s ready to start when the ground thaws.</p><a class="textlink" href="sms:{PHONE_TEL}">Text Sergio a photo of your yard</a></div></div>')
 
 def service_groups():
     """Services menu, landscape work first."""
@@ -382,11 +386,11 @@ def footer(link):
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand"><img src="images/vessel-landscape-logo-cream.svg" width="220" height="36" alt="{BRAND}" loading="lazy"><p>Landscaping, xeriscapes, retaining walls and sprinkler repair in Springville and across Utah County.</p></div>
-      <div><h4>Contact</h4><ul><li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Mon–Sat, 8am–6pm</li><li>Se habla español</li><li><a href="{escape(FACEBOOK)}" target="_blank" rel="noopener">Facebook</a></li></ul></div>
-      <div><h4>Services</h4><ul>{svc}<li><a href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">Google reviews</a></li></ul></div>
-      <div><h4>Areas</h4><ul>{towns}</ul></div>
+      <div><h2>Contact</h2><ul><li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Mon–Sat, 8am–6pm</li><li>Se habla español</li><li><a href="{escape(FACEBOOK)}" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+      <div><h2>Services</h2><ul>{svc}<li><a href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">Google reviews</a></li></ul></div>
+      <div><h2>Areas</h2><ul>{towns}</ul></div>
     </div>
-    <div class="foot-legal"><span>© 2026 {BRAND} · Springville, Utah</span></div>
+    <div class="foot-legal"><span>© {date.today().year} {BRAND} · Springville, Utah</span></div>
   </div>
 </footer>
 <div class="callbar"><a class="btn btn-orange" href="tel:{PHONE_TEL}">{I_PHONE}Call</a><a class="btn btn-line" style="border-color:var(--on-dark-2);color:var(--on-dark)" href="sms:{PHONE_TEL}">{I_TEXT}Text</a></div>
@@ -1493,8 +1497,8 @@ def page_concrete(link):
 PAGES = [
     {"slug": "", "file": "index", "fn": page_home,
      "title": "Landscaping & Xeriscaping in Springville, UT | Vessel Landscape",
-     "desc": "Springville landscaping company serving Utah County: xeriscapes, retaining walls, full yard installs and sprinkler repair. 5.0 on Google, free estimates. Call or text (385) 398-9355.",
-     "schema": [BUSINESS]},
+     "desc": "Springville landscaper serving Utah County: xeriscapes, retaining walls, full yard installs and sprinkler repair. 5.0 on Google. Free estimates: (385) 398-9355.",
+     "schema": [BUSINESS, WEBSITE]},
     {"slug": "sprinkler-repair-in-utah-county", "file": "sprinkler-repair-in-utah-county", "fn": page_sprinklers,
      "title": "Sprinkler Repair in Springville & Utah County | Vessel Landscape",
      "desc": f"Sprinkler repair in Springville, Provo, Orem, Spanish Fork and across Utah County. Free estimates, then ${REPAIR_RATE}/hour plus parts. Broken heads, valves, line breaks.",
@@ -1502,44 +1506,44 @@ PAGES = [
                      offers={"@type": "Offer", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": REPAIR_RATE, "priceCurrency": "USD", "unitCode": "HUR", "description": "Labor per hour, plus parts. 1-hour minimum."}}),
                 breadcrumb("Sprinkler repair", "sprinkler-repair-in-utah-county")]},
     {"slug": "sprinkler-blowout-in-utah-county", "file": "sprinkler-blowout-in-utah-county", "fn": page_blowout,
-     "title": "Sprinkler Blowouts & Winterization in Utah County | Vessel Landscape",
-     "desc": "Sprinkler blowouts and winterization in Springville, Spanish Fork, Provo, Orem and across Utah County. Every zone cleared with compressed air before the hard freeze.",
+     "title": "Sprinkler Blowout & Winterizing in Utah County | Vessel Landscape",
+     "desc": "Sprinkler blowouts and winterizing in Springville, Spanish Fork, Provo, Orem and across Utah County. Every zone cleared with compressed air before the freeze.",
      "schema": [service_schema("Sprinkler blowout and winterization", "sprinkler-blowout-in-utah-county", "Fall sprinkler blowouts and irrigation winterizing across Utah County."), breadcrumb("Sprinkler blowouts", "sprinkler-blowout-in-utah-county")]},
     {"slug": "xeriscaping-in-utah-county", "file": "xeriscaping-in-utah-county", "fn": page_xeriscape,
-     "title": "Xeriscaping in Utah County: Installs & Rebate Help | Vessel Landscape",
-     "desc": "Springville xeriscaping company serving Utah County. Rock, drought-tolerant plants, drip and park strip conversions, plus help with Utah's lawn-replacement rebate.",
+     "title": "Xeriscaping in Utah County & Rebate Help | Vessel Landscape",
+     "desc": "Springville xeriscaping company serving Utah County: rock, low-water plants, drip and park strip conversions, plus help with Utah's lawn-replacement rebate.",
      "schema": [service_schema("Xeriscaping and low-water landscaping", "xeriscaping-in-utah-county", "Xeriscape, park strip conversion and low-water landscape installation across Utah County."), breadcrumb("Xeriscaping", "xeriscaping-in-utah-county")]},
     {"slug": "excavation-in-utah-county", "file": "excavation-in-utah-county", "fn": page_excavation,
      "title": "Excavation, Grading & Site Prep in Utah County | Vessel Landscape",
      "desc": "Residential excavation, grading, site prep, trenching and haul-off in Springville and across Utah County. Compact equipment for tight yards. Free estimates.",
      "schema": [service_schema("Excavation, grading and site prep", "excavation-in-utah-county", "Residential excavation, grading, trenching, haul-off and site prep across Utah County."), breadcrumb("Excavation & site prep", "excavation-in-utah-county")]},
     {"slug": COST_SLUG, "file": COST_SLUG, "fn": page_cost,
-     "title": "Xeriscaping Cost in Utah County (2026) + Rebate Calculator | Vessel Landscape",
-     "desc": f"What xeriscaping costs in Utah County: about ${COST_LOW}–${COST_HIGH} per sq ft, plus $1.50–$3.00 per sq ft back from the lawn-replacement rebate. Free rebate calculator and estimates.",
+     "title": "Xeriscaping Cost in Utah County (2026) + Rebate Calculator",
+     "desc": f"What xeriscaping costs in Utah County: about ${COST_LOW}–${COST_HIGH} per sq ft, minus $1.50–$3.00 per sq ft from the lawn-replacement rebate. Free rebate calculator.",
      "schema": [breadcrumb("Xeriscaping cost", COST_SLUG)]},
     {"slug": STRIP_SLUG, "file": STRIP_SLUG, "fn": page_parkstrip,
-     "title": "Park Strip Landscaping in Utah County + Rebate Rules | Vessel Landscape",
+     "title": "Park Strip Landscaping in Utah County | Vessel Landscape",
      "desc": "Turn your park strip into rock, mulch and low-water plants on drip. Utah County rebate rules, plant ideas and installs by Vessel Landscape in Springville.",
      "schema": [service_schema("Park strip landscaping", STRIP_SLUG, "Park strip conversions to water-wise landscaping with drip irrigation across Utah County."), breadcrumb("Park strips", STRIP_SLUG)]},
     {"slug": WALLS_SLUG, "file": WALLS_SLUG, "fn": page_walls,
      "title": "Retaining Walls in Springville & Utah County | Vessel Landscape",
-     "desc": "Boulder and block retaining walls in Springville, Mapleton, Spanish Fork and across Utah County. Base, drainage and terraced walls built to last. Free estimates.",
+     "desc": "Boulder and block retaining walls in Springville, Spanish Fork and across Utah County. Solid base, drainage and terraced walls built to last. Free estimates.",
      "schema": [service_schema("Retaining walls", WALLS_SLUG, "Boulder and block retaining walls, terraced walls and the excavation, base and drainage behind them, across Utah County."), breadcrumb("Retaining walls", WALLS_SLUG)]},
     {"slug": NEWBUILD_SLUG, "file": NEWBUILD_SLUG, "fn": page_newbuild,
-     "title": "New Home Landscaping in Utah County: Full Yard Installs | Vessel Landscape",
-     "desc": "Full yard installs for new builds in Utah County: grading, sprinklers, sod, rock, planting and retaining walls. One crew from bare dirt to a finished yard. Free estimates.",
+     "title": "New Home Landscaping in Utah County | Vessel Landscape",
+     "desc": "Full yard installs for new builds in Utah County: grading, sprinklers, sod, rock, planting and walls. One crew from dirt to a finished yard. Free estimates.",
      "schema": [service_schema("New home landscaping", NEWBUILD_SLUG, "Full landscape installs for new construction across Utah County: grading, sprinkler systems, sod, rock, planting and retaining walls."), breadcrumb("New home landscaping", NEWBUILD_SLUG)]},
     {"slug": RENO_SLUG, "file": RENO_SLUG, "fn": page_reno,
      "title": "Backyard & Yard Renovations in Utah County | Vessel Landscape",
-     "desc": "Backyard and front yard renovations in Springville and across Utah County. Old lawn, rock and concrete out; new grade, sprinklers, sod, curbing, rock and walls in. Free estimates.",
+     "desc": "Backyard and front yard renovations in Springville and across Utah County. Old lawn, rock and concrete out; new grade, sprinklers, sod, curbing and rock in.",
      "schema": [service_schema("Yard renovation", RENO_SLUG, "Backyard and front yard renovations across Utah County: tear-out, grading, sprinklers, sod, curbing, rock, planting and retaining walls."), breadcrumb("Yard renovations", RENO_SLUG)]},
     {"slug": CURB_SLUG, "file": CURB_SLUG, "fn": page_curbing,
      "title": "Concrete Landscape Curbing in Utah County | Vessel Landscape",
-     "desc": "Concrete landscape curbing in Springville and across Utah County. Clean, permanent edges between lawn, rock and beds, for an existing yard or a full install. Free estimates.",
+     "desc": "Concrete landscape curbing in Springville and across Utah County. Clean, permanent edges between lawn, rock and beds, for an existing yard or a new one.",
      "schema": [service_schema("Concrete landscape curbing", CURB_SLUG, "Concrete landscape curbing and edging between lawns, rock beds and planters across Utah County."), breadcrumb("Landscape curbing", CURB_SLUG)]},
     {"slug": INSTALL_SLUG, "file": INSTALL_SLUG, "fn": page_install,
      "title": "Sprinkler System Installation in Utah County | Vessel Landscape",
-     "desc": "New sprinkler system installation in Springville and across Utah County: zones, valves, heads, drip and smart controllers for new builds and yard redos. Free estimates.",
+     "desc": "Sprinkler system installation in Springville and across Utah County: zones, valves, heads, drip and smart controllers for new builds and yard redos.",
      "schema": [service_schema("Sprinkler system installation", INSTALL_SLUG, "New sprinkler and drip irrigation system installation across Utah County: zone layout, valves, heads, drip and smart controllers."), breadcrumb("Sprinkler installation", INSTALL_SLUG)]},
     {"slug": CONCRETE_SLUG, "file": CONCRETE_SLUG, "fn": page_concrete,
      "title": "Concrete Removal & Haul-Off in Utah County | Vessel Landscape",
@@ -1551,7 +1555,7 @@ def build():
     # production
     prod_link = lambda s: "/" if s == "" else "/" + s
     for p in PAGES:
-        body = header(p["slug"], prod_link) + p["fn"](prod_link) + footer(prod_link)
+        body = header(p["slug"], prod_link) + season_strip(prod_link) + p["fn"](prod_link) + footer(prod_link)
         with open(os.path.join(SITE, p["file"] + ".html"), "w") as f:
             f.write(full_doc(p, body))
     nf = {"slug": "", "title": "Page not found | Vessel Landscape", "desc": "That page doesn't exist.", "schema": []}
