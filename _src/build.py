@@ -460,6 +460,22 @@ def page_home(link):
         </div>
         <h3>New build front yard</h3>
         <p>Dirt yard graded away from the house, sprinklers in, and finished with new sod.</p>
+      </div>
+      <div class="ba">
+        <div class="ba-pair">
+          <figure>{img("provo-curved-bed-before", "Bare dirt beside a house with a new curved bed edged and covered in weed fabric", "(max-width: 760px) 50vw, 25vw")}<span class="tag">Before</span></figure>
+          <figure>{img("provo-curved-planting-bed-after", "Same corner finished as a curved mulch bed with boulders and shrubs", "(max-width: 760px) 50vw, 25vw")}<span class="tag after">After</span></figure>
+        </div>
+        <h3>Curved planting bed, Provo</h3>
+        <p>Part of a full yard redo: bed shaped and edged, then boulders, shrubs and mulch. <a class="textlink" href="{link(RENO_SLUG)}">See the whole yard</a></p>
+      </div>
+      <div class="ba">
+        <div class="ba-pair">
+          <figure>{img("provo-tree-strip-before", "Dug-out dirt strip and tree bed along the front of a house, with tools on the ground", "(max-width: 760px) 50vw, 25vw")}<span class="tag">Before</span></figure>
+          <figure>{img("provo-tree-bed-sod-strip-after", "Same area with a mulched bed around the tree and a new strip of sod", "(max-width: 760px) 50vw, 25vw")}<span class="tag after">After</span></figure>
+        </div>
+        <h3>Tree bed &amp; sod strip, Provo</h3>
+        <p>Bare dirt turned into a mulched bed around the tree and a fresh strip of sod.</p>
       </div>'''
 
     gal = gallery([
