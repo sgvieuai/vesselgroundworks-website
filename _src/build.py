@@ -15,7 +15,7 @@ REPO_MODE = os.path.exists(os.path.join(ROOT, "CNAME"))
 SITE = ROOT if REPO_MODE else os.path.join(ROOT, "site")
 PREVIEW = os.path.join(ROOT, "preview")
 DOMAIN = "https://vessellandscape.com"
-LASTMOD = "2026-11-21"  # sitemap date; bump when page content changes
+LASTMOD = "2026-11-30"  # sitemap date; bump when page content changes
 BRAND = "Vessel Landscape"
 OLD_NAMES = ["Utah Sprinkler Guy", "Vessel Groundworks"]  # past names, only in schema so Google connects them
 
@@ -785,6 +785,17 @@ def page_excavation(link):
     ])}</div>
   </div>
 </section>
+
+<section class="section section-alt" aria-labelledby="epc-h">
+  <div class="wrap">
+    <div class="section-head"><p class="label">Recent job · Park City</p><h2 id="epc-h">Trenching for a new home in Park City</h2><p class="lede">Mini excavator hauled in on a trailer, then trenches dug along the new foundation.</p></div>
+    {gallery([
+        ("park-city-excavator-mountain-road", "Mini excavator on a trailer parked on a mountain road with fall colors behind", "Equipment on site"),
+        ("park-city-mini-excavator-dig", "Mini excavator digging in red dirt with fall trees behind", "Digging the trench"),
+        ("park-city-trench-along-foundation", "Trench with a white pipe along a new concrete foundation, with a mini excavator behind", "Trench along the foundation"),
+    ])}
+  </div>
+</section>
 {reviews_section(["aaron", "brandon", "joshua"], "Solid work, done right")}
 {area_section()}
 {faq_section([
@@ -1234,6 +1245,35 @@ def page_reno(link):
         ("All at once", "One plan, one crew and one price. The fastest way to a finished yard."),
         ("In phases", "Front yard this year and backyard next is common. We set the grade and sprinkler lines so the next phase ties in cleanly."),
     ])}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="rprovo-h">
+  <div class="wrap">
+    <div class="section-head"><p class="label">Recent job · Provo</p><h2 id="rprovo-h">A full yard redo in Provo</h2><p class="lede">Yard leveled, new sprinklers and sod, and curved planting beds with boulders, shrubs and mulch.</p></div>
+    <div class="ba-grid">
+      <div class="ba">
+        <div class="ba-pair">
+          <figure>{img("provo-curved-bed-before", "Bare dirt beside a house with a new curved bed edged and covered in weed fabric", "(max-width: 760px) 50vw, 25vw")}<span class="tag">Before</span></figure>
+          <figure>{img("provo-curved-planting-bed-after", "Same corner finished as a curved mulch bed with boulders and shrubs", "(max-width: 760px) 50vw, 25vw")}<span class="tag after">After</span></figure>
+        </div>
+        <h3>Curved planting bed</h3>
+        <p>Bed shaped and edged, then finished with boulders, shrubs and mulch.</p>
+      </div>
+      <div class="ba">
+        <div class="ba-pair">
+          <figure>{img("provo-tree-strip-before", "Dug-out dirt strip and tree bed along the front of a house, with tools on the ground", "(max-width: 760px) 50vw, 25vw")}<span class="tag">Before</span></figure>
+          <figure>{img("provo-tree-bed-sod-strip-after", "Same area with a mulched bed around the tree and a new strip of sod", "(max-width: 760px) 50vw, 25vw")}<span class="tag after">After</span></figure>
+        </div>
+        <h3>Tree bed &amp; sod strip</h3>
+        <p>Bare dirt turned into a mulched bed around the tree and a fresh strip of sod.</p>
+      </div>
+    </div>
+    <div style="margin-top:clamp(28px,4vw,44px)">{gallery([
+        ("provo-front-lawn-new-sod", "New sod lawn between a driveway and a mulch bed beside a garage", "New sod front lawn"),
+        ("provo-planting-bed-boulders-shrubs-mulch", "Mulched planting bed with boulders, shrubs and flowers along a brick wall", "Boulders, shrubs & mulch"),
+        ("provo-new-sod-mulch-beds-mountain-view", "Finished yard with new sod and mulch beds around two garages, with the mountains behind", "The finished yard"),
+    ])}</div>
   </div>
 </section>
 {reviews_section(["brandon", "aaron", "joshua"], "Yards we've redone")}
