@@ -104,8 +104,9 @@ def cta_buttons(text_label="Call or text " + PHONE_DISPLAY, second=None):
     second_html = second or f'<a class="btn btn-line" href="sms:{PHONE_TEL}">{I_TEXT}Text a photo</a>'
     return (f'<div class="cta-row"><a class="btn btn-orange" href="tel:{PHONE_TEL}">{I_PHONE}{text_label}</a>{second_html}</div>')
 
-def area_section():
-    rows = [f'<li>{t}{"<span>Home base</span>" if t == "Springville" else ""}</li>' for t in TOWNS]
+def area_section(link=None):
+    name = lambda t: f'<a class="textlink" href="{link(CITY_PAGES[t])}">{t}</a>' if link and t in CITY_PAGES else t
+    rows = [f'<li>{name(t)}{"<span>Home base</span>" if t == "Springville" else ""}</li>' for t in TOWNS]
     rows.append('<li>Wasatch Front<span>Larger projects</span></li>')
     return f'''
 <section class="section" id="area" aria-labelledby="area-h">
@@ -380,7 +381,7 @@ def header(current, link):
 
 def footer(link):
     svc = "".join(f'<li><a href="{link(s)}">{escape(t)}</a></li>' for _, items in service_groups() for s, t in items)
-    towns = "".join(f"<li>{t}</li>" for t in TOWNS)
+    towns = "".join(f'<li><a href="{link(CITY_PAGES[t])}">{t}</a></li>' if t in CITY_PAGES else f"<li>{t}</li>" for t in TOWNS)
     return f'''
 <footer class="site-foot">
   <div class="wrap">
@@ -471,7 +472,7 @@ def page_home(link):
           <figure>{img("provo-curved-planting-bed-after", "Same corner finished as a curved mulch bed with boulders and shrubs", "(max-width: 760px) 50vw, 25vw")}<span class="tag after">After</span></figure>
         </div>
         <h3>Curved planting bed, Provo</h3>
-        <p>Part of a full yard redo: bed shaped and edged, then boulders, shrubs and mulch. <a class="textlink" href="{link(RENO_SLUG)}">See the whole yard</a></p>
+        <p>Part of a full yard redo: bed shaped and edged, then boulders, shrubs and mulch. <a class="textlink" href="{link(PROVO_SLUG)}">See the whole yard</a></p>
       </div>
       <div class="ba">
         <div class="ba-pair">
@@ -542,7 +543,7 @@ def page_home(link):
 </section>
 {reviews_section(["brandon", "aaron", "joshua", "mason", "kasha", "bryce"])}
 {steps_section()}
-{area_section()}
+{area_section(link)}
 {faq}
 </main>
 {cta_band()}'''
@@ -639,7 +640,7 @@ def page_sprinklers(link):
 </section>
 {rebate_section(compact=True)}
 {reviews_section(["mason", "kasha", "joshua"], "Utah County's sprinkler guy")}
-{area_section()}
+{area_section(link)}
 {faq_section([
     ("How fast can you come out?", "We answer calls and texts the same day and get repairs on the schedule as soon as we can. Texting a photo of the problem helps us bring the right parts the first time."),
     ("How much does sprinkler repair cost?", f"Coming out to look is free. If you go ahead, repairs are ${REPAIR_RATE} an hour plus parts, with a 1-hour minimum. A broken head or nozzle is usually quick. Line breaks and valve replacements take more digging, parts and time. You'll know what it should cost before any work starts."),
@@ -733,7 +734,7 @@ def page_xeriscape(link):
 {rebate_section(calc_href="#rebate-calculator")}
 {calculator_section()}
 {reviews_section(["brandon", "aaron", "joshua"], "Built with care")}
-{area_section()}
+{area_section(link)}
 {faq_section([
     ("How much does xeriscaping cost?", f'Most full conversions in Utah run about ${COST_LOW} to ${COST_HIGH} per square foot before rebates. See <a class="textlink" href="{link(COST_SLUG)}">xeriscaping costs in Utah County</a> for typical prices and a worked example.'),
     ("Will a xeriscape yard just look like a gravel lot?", "It doesn't have to. A good xeriscape mixes rock, plants, edging and often some lawn, so the yard looks planned and finished."),
@@ -817,7 +818,7 @@ def page_excavation(link):
   </div>
 </section>
 {reviews_section(["aaron", "brandon", "joshua"], "Solid work, done right")}
-{area_section()}
+{area_section(link)}
 {faq_section([
     ("What size jobs do you take on?", f'Mostly residential: yards, side yards, driveway extensions, pads, trenches, retaining walls and <a class="textlink" href="{link(NEWBUILD_SLUG)}">full yards on new builds</a>. Larger projects can go anywhere along the Wasatch Front, and we\'ve worked as far as Park City.'),
     ("Can you dig for utility lines or sleeves?", "Yes. We dig the trench and set sleeves for future lines like gas, water or power, so they can be pulled through later without cutting into a driveway or patio. The gas company, plumber or electrician runs the line itself."),
@@ -871,7 +872,7 @@ def page_blowout(link):
   </div>
 </section>
 {reviews_section(["mason", "kasha", "bryce"], "Utah County's sprinkler guy")}
-{area_section()}
+{area_section(link)}
 {faq_section([
     ("When should I get my sprinklers blown out?", "After your city shuts off secondary water and before the first hard freeze. In Springville the water goes off around October 15."),
     ("My secondary water is already off. Do I still need a blowout?", "Yes. Shutting off the water doesn't drain the pipes. Water left in the lines, valves and backflow preventer can still freeze and crack them."),
@@ -1043,7 +1044,7 @@ def page_parkstrip(link):
     ("Is this the same as Flip Your Strip?", "Flip Your Strip was the name of Central Utah Water's original park strip program, and Salt Lake County programs still use it. In Utah County today, park strips go through the Landscape Incentive Program on Utah Water Savers."),
     ("When should I do it?", "Plan it in winter. In towns with secondary water, the program's site visits pause from October 15 to April 15. With the plan and photos ready, you can apply as soon as visits start again in spring."),
 ])}
-{area_section()}
+{area_section(link)}
 </main>
 {cta_band("Ready to get rid of the park strip lawn?")}'''
 
@@ -1113,7 +1114,7 @@ def page_walls(link):
   </div>
 </section>
 {reviews_section(["aaron", "brandon", "joshua"], "Walls that hold up")}
-{area_section()}
+{area_section(link)}
 {faq_section([
     ("Boulder or block: which retaining wall is better?", "Neither is better everywhere. Boulders look natural and handle big grade changes with fewer pieces. Block gives cleaner lines, tight curves, steps and caps, and fits narrow spaces. We'll tell you which fits your yard and budget at the free estimate."),
     ("How tall can you build a retaining wall?", "As tall as your yard needs. On a big grade change, two or three terraced walls often look better and give you more usable space than one tall wall."),
@@ -1203,7 +1204,7 @@ def page_newbuild(link):
   </div>
 </section>
 {reviews_section(["brandon", "aaron", "joshua"], "One crew for the whole yard")}
-{area_section()}
+{area_section(link)}
 {faq_section([
     ("Do you install the sprinkler system too?", f'Yes. We lay out the zones, install the valves, heads and drip, and set up a smart controller. And since we repair sprinklers too, you have someone to call later. See <a class="textlink" href="{link(INSTALL_SLUG)}">sprinkler installation</a>.'),
     ("Can you do the front yard now and the back later?", "Yes. Many new-build owners do the front first. We set the grades and sprinkler mainline so the backyard ties in cleanly when you're ready."),
@@ -1270,7 +1271,7 @@ def page_reno(link):
 
 <section class="section" aria-labelledby="rprovo-h">
   <div class="wrap">
-    <div class="section-head"><p class="label">Recent job · Provo</p><h2 id="rprovo-h">A full yard redo in Provo</h2><p class="lede">Yard leveled, new sprinklers and sod, and curved planting beds with boulders, shrubs and mulch.</p></div>
+    <div class="section-head"><p class="label">Recent job · Provo</p><h2 id="rprovo-h">A full yard redo in Provo</h2><p class="lede">Yard leveled, new sprinklers and sod, and curved planting beds with boulders, shrubs and mulch. <a class="textlink" href="{link(PROVO_SLUG)}">More on this Provo job</a></p></div>
     <div class="ba-grid">
       <div class="ba">
         <div class="ba-pair">
@@ -1297,7 +1298,7 @@ def page_reno(link):
   </div>
 </section>
 {reviews_section(["brandon", "aaron", "joshua"], "Yards we've redone")}
-{area_section()}
+{area_section(link)}
 {faq_section([
     ("How much does a yard renovation cost?", "It depends on the size of the yard, what has to come out, what goes in, and how easy it is to get equipment in. Estimates are free, and you get a clear price before any work starts."),
     ("Can you keep my trees and the parts of the yard I like?", "Yes. We work around mature trees, patios and anything else worth keeping, and only replace what isn't working."),
@@ -1358,7 +1359,7 @@ def page_curbing(link):
   </div>
 </section>
 {reviews_section(["brandon", "aaron", "joshua"], "Clean work, start to finish")}
-{area_section()}
+{area_section(link)}
 {faq_section([
     ("How much does landscape curbing cost?", "Curbing is usually priced by the foot. The total depends on how many feet you need, how many curves and corners there are, and how much prep the ground needs. Estimates are free."),
     ("Can you add curbing to my existing yard?", "Yes. We cut a clean line along your current lawn and beds, put in the curb, and patch the sod and rock up to it."),
@@ -1414,7 +1415,7 @@ def page_install(link):
 </section>
 {rebate_section(compact=True)}
 {reviews_section(["joshua", "brandon", "mason"], "Sprinklers done right")}
-{area_section()}
+{area_section(link)}
 {faq_section([
     ("How much does a new sprinkler system cost?", "It depends on the size of the yard, how many zones it needs, and how much is lawn versus beds on drip. Estimates are free, and you get a clear price before any work starts."),
     ("Can you add zones to my existing system?", f'Yes. We can add zones, extend lines to a new area, or convert spray zones to drip. For problems with a system you already have, see <a class="textlink" href="{link("sprinkler-repair-in-utah-county")}">sprinkler repair</a>.'),
@@ -1483,7 +1484,7 @@ def page_concrete(link):
   </div>
 </section>
 {reviews_section(["aaron", "brandon", "joshua"], "Solid work, done right")}
-{area_section()}
+{area_section(link)}
 {faq_section([
     ("How much does concrete removal cost?", "It depends on how much concrete there is, how thick it is, whether it has rebar in it, and how easy it is to get equipment to it. Estimates are free."),
     ("Do you haul the concrete away?", "Yes. Breaking it out, loading it and hauling it off are all part of the job."),
@@ -1493,6 +1494,77 @@ def page_concrete(link):
 ])}
 </main>
 {cta_band("Got old concrete to get rid of?", "Text Sergio a photo for a free estimate. Monday to Saturday, 8am to 6pm.")}'''
+
+PROVO_SLUG = "landscaping-in-provo"
+CITY_PAGES = {"Provo": PROVO_SLUG}  # towns with their own page; add one only after real jobs there
+
+def page_provo(link):
+    return f'''
+<main id="main">
+{service_hero("Provo", "Provo, Utah", 'Landscaping <span class="hl">in Provo</span>',
+   "Yard redos, xeriscapes, retaining walls, sod and sprinkler work for Provo homes, from a crew based just down the road in Springville. Call or text Sergio for a free site walk.",
+   "provo-planting-bed-boulders-shrubs-mulch", "New mulched planting bed with boulders, shrubs and flowers at a Provo home", "Planting bed with boulders · Provo", link)}
+
+<section class="section section-alt" aria-labelledby="pjob-h">
+  <div class="wrap">
+    <div class="section-head"><p class="label">Recent job · Provo</p><h2 id="pjob-h">A full yard redo, start to finish</h2><p class="lede">This Provo yard was leveled, then got new sprinklers, sod, and curved planting beds with boulders, shrubs and mulch. One crew did all of it.</p></div>
+    <div class="ba-grid">
+      <div class="ba ba-wide">
+        <div class="ba-pair">
+          <figure>{img("provo-front-yard-before", "Front yard dug up for new sprinkler lines in front of two garages, with a mini excavator and fall leaves", "(max-width: 760px) 50vw, 50vw")}<span class="tag">Before</span></figure>
+          <figure>{img("provo-new-sod-mulch-beds-mountain-view", "Same yard finished with new sod and mulch beds around the garages, with the mountains behind", "(max-width: 760px) 50vw, 50vw")}<span class="tag after">After</span></figure>
+        </div>
+        <h3>The front yard</h3>
+        <p>Dug up for new sprinkler lines, leveled, and finished with sod and mulch beds along the garages.</p>
+      </div>
+      <div class="ba">
+        <div class="ba-pair">
+          <figure>{img("provo-curved-bed-before", "Bare dirt beside a house with a new curved bed edged and covered in weed fabric", "(max-width: 760px) 50vw, 25vw")}<span class="tag">Before</span></figure>
+          <figure>{img("provo-curved-planting-bed-after", "Same corner finished as a curved mulch bed with boulders and shrubs", "(max-width: 760px) 50vw, 25vw")}<span class="tag after">After</span></figure>
+        </div>
+        <h3>Curved planting bed</h3>
+        <p>Bed shaped and edged, then finished with boulders, shrubs and mulch.</p>
+      </div>
+      <div class="ba">
+        <div class="ba-pair">
+          <figure>{img("provo-tree-strip-before", "Dug-out dirt strip and tree bed along the front of a house, with tools on the ground", "(max-width: 760px) 50vw, 25vw")}<span class="tag">Before</span></figure>
+          <figure>{img("provo-tree-bed-sod-strip-after", "Same area with a mulched bed around the tree and a new strip of sod", "(max-width: 760px) 50vw, 25vw")}<span class="tag after">After</span></figure>
+        </div>
+        <h3>Tree bed &amp; sod strip</h3>
+        <p>Bare dirt turned into a mulched bed around the tree and a fresh strip of sod.</p>
+      </div>
+    </div>
+    <div style="margin-top:clamp(28px,4vw,44px)">{gallery([
+        ("provo-graded-lawn-before-sod", "Front lawn area graded smooth and ready for sod, with new shrubs along the house", "Graded and ready for sod"),
+        ("provo-front-lawn-new-sod", "New sod lawn between a driveway and a mulch bed beside a garage", "New sod front lawn"),
+        ("provo-curved-mulch-bed-sod-strip-side-yard", "Side yard with a mulched bed around a tree and a curved strip of new sod", "Side yard bed & sod"),
+    ])}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="psvc-h">
+  <div class="wrap">
+    <div class="section-head"><p class="label">What we do in Provo</p><h2 id="psvc-h">Landscaping services for Provo homes</h2></div>
+    {fixes([
+        ("Yard renovations", f'Older yards rebuilt: tear-out, new grade, sprinklers, sod, curbing, rock and planting beds. <a class="textlink" href="{link(RENO_SLUG)}">Yard renovations</a>'),
+        ("Xeriscaping", f'Rock, low-water plants and drip. Provo homeowners can get $1.50 per sq ft back for replacing lawn. <a class="textlink" href="{link("xeriscaping-in-utah-county")}">Xeriscaping</a>'),
+        ("Retaining walls", f'Boulder and block walls that turn a slope into usable yard. <a class="textlink" href="{link(WALLS_SLUG)}">Retaining walls</a>'),
+        ("New home landscaping", f'Full yards for new builds, from bare dirt to finished. <a class="textlink" href="{link(NEWBUILD_SLUG)}">New home landscaping</a>'),
+        ("Sprinklers", f'New systems, repairs and drip conversions. <a class="textlink" href="{link(INSTALL_SLUG)}">Sprinkler installation</a> · <a class="textlink" href="{link("sprinkler-repair-in-utah-county")}">Sprinkler repair</a>'),
+        ("Dirt work", f'Digging, grading, trenching and haul-off. <a class="textlink" href="{link("excavation-in-utah-county")}">Excavation &amp; site prep</a>'),
+    ])}
+  </div>
+</section>
+{reviews_section(["brandon", "aaron", "joshua"])}
+{area_section(link)}
+{faq_section([
+    ("Do you work in Provo?", "Yes. We're based in Springville, a short drive south, and Provo is one of the main towns we work in."),
+    ("Can Provo homeowners get the lawn-replacement rebate?", f'Yes. Through Utah Water Savers, Provo pays $1.50 per sq ft of lawn replaced with water-wise landscaping and $0.50 per sq ft for switching planting beds to drip (rates as of October 2026). The program has to approve the project before any grass comes out. <a class="textlink" href="{link(COST_SLUG)}#rebate-calculator">Estimate your rebate</a>'),
+    ("How much does a yard redo cost in Provo?", f'It depends on the size of the yard and what goes in. Estimates are free, and you get a clear price before any work starts. For low-water yards, see <a class="textlink" href="{link(COST_SLUG)}">xeriscaping cost</a>.'),
+    ("Are estimates free?", "Yes. Call or text a few photos of your yard and we'll set up a time to look at it in person."),
+])}
+</main>
+{cta_band("Got a Provo yard to redo?", "Text Sergio a few photos for a free estimate. Monday to Saturday, 8am to 6pm.")}'''
 
 PAGES = [
     {"slug": "", "file": "index", "fn": page_home,
@@ -1549,6 +1621,13 @@ PAGES = [
      "title": "Concrete Removal & Haul-Off in Utah County | Vessel Landscape",
      "desc": "Concrete removal in Springville and across Utah County: old patios, walkways, slabs and driveway sections broken out and hauled away. Free estimates.",
      "schema": [service_schema("Concrete removal", CONCRETE_SLUG, "Concrete patio, walkway, slab and driveway section removal and haul-off across Utah County."), breadcrumb("Concrete removal", CONCRETE_SLUG)]},
+    {"slug": PROVO_SLUG, "file": PROVO_SLUG, "fn": page_provo,
+     "title": "Landscaping in Provo, UT | Vessel Landscape",
+     "desc": "Landscaping in Provo from a Springville crew just down the road: yard redos, xeriscapes, walls, sod and sprinklers. See a real Provo job. Free estimates.",
+     "schema": [{"@context": "https://schema.org", "@type": "Service", "name": "Landscaping in Provo", "serviceType": "Landscaping",
+                 "url": f"{DOMAIN}/{PROVO_SLUG}", "description": "Yard renovations, xeriscapes, retaining walls, sod and sprinkler work for homes in Provo, Utah.",
+                 "provider": {"@id": DOMAIN + "/#business"}, "areaServed": {"@type": "City", "name": "Provo, UT"}},
+                breadcrumb("Provo", PROVO_SLUG)]},
 ]
 
 def build():

@@ -287,3 +287,5 @@ h3{font-size:clamp(1.4rem,2.1vw,1.7rem);line-height:1.12}
 .season-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-block:12px;font-size:.95rem}
 .season-row p{min-width:0}
 .season-row b{color:var(--orange-ink);font-weight:500}
+.ba-wide{grid-column:1/-1}
+.ba-wide .ba-pair img{aspect-ratio:4/3}
